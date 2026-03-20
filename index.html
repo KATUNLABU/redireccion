@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A KSC evoluiu para KWS</title>
+    <style>
+        :root {
+            --primary-color: #0056b3; 
+            --text-color: #2c3e50;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            animation: slide-up 1s ease-out;
+        }
+        .logos-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        .logo {
+            width: 130px;
+            height: 100px;
+            object-fit: contain;
+        }
+        .logo-ksc {
+            animation: fade-out-logo 2.5s forwards;
+            opacity: 1;
+        }
+        .arrow {
+            font-size: 2.5rem;
+            color: #a0aab5;
+            animation: slide-arrow 2s infinite;
+        }
+        .logo-kws {
+            opacity: 0;
+            animation: pop-in-logo 1.5s ease-out 0.5s forwards;
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: #556270;
+            font-weight: 400;
+        }
+        h2 {
+            font-size: 2.2rem;
+            margin: 0.5rem 0 1.5rem 0;
+            color: var(--primary-color);
+        }
+        p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s infinite;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 86, 179, 0.4);
+            background-color: #004494;
+        }
+
+        /* Animations */
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade-out-logo {
+            0% { opacity: 1; filter: grayscale(0%); transform: scale(1); }
+            100% { opacity: 0.4; filter: grayscale(100%); transform: scale(0.85); }
+        }
+        @keyframes pop-in-logo {
+            0% { opacity: 0; transform: scale(0.5); }
+            60% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slide-arrow {
+            0% { transform: translateX(-5px); opacity: 0.5;}
+            50% { transform: translateX(5px); opacity: 1;}
+            100% { transform: translateX(-5px); opacity: 0.5;}
+        }
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 86, 179, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0); }
+        }
+
+        /* Automatical Redirect */
+        .redirect-text {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #999;
+            animation: fade-in-text 3s forwards;
+            opacity: 0;
+        }
+        @keyframes fade-in-text {
+            to { opacity: 1; }
+        }
+    </style>
+    <!-- Opcional: Si quieres que redirija sola después de unos segundos, descomenta esto -->
+    <!-- <meta http-equiv="refresh" content="10;url=https://br.kwslatam.com" /> -->
+</head>
+<body>
+    <div class="card">
+        <div class="logos-container">
+            <img src="KSC.svg" alt="Logo KSC" class="logo logo-ksc">
+            <span class="arrow">➔</span>
+            <img src="kws.svg" alt="Logo KWS" class="logo logo-kws">
+        </div>
+        
+        <h1>Já não somos KSC</h1>
+        <h2>Agora somos <strong>KWS</strong></h2>
+        
+        <p>Acompanhe-nos nesta nova fase. Descubra o novo site e continue aproveitando nossos serviços.</p>
+        
+        <a href="https://br.kwslatam.com" class="btn">Acessar br.kwslatam.com</a>
+        
+        <span class="redirect-text">Você será redirecionado, ou use o botão para ir agora.</span>
+    </div>
+
+    <script>
+        // Redirección automática después de 12 segundos (opcional)
+        setTimeout(() => {
+            window.location.href = "https://br.kwslatam.com";
+        }, 12000);
+    </script>
+</body>
+</html>
